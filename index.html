@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Performansi Team</title>
+
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">TA</div>
+      <div>
+        <div class="brand-title">Dashboard Performansi</div>
+        <div class="brand-sub">Realtime Google Spreadsheet</div>
+      </div>
+    </div>
+
+    <div class="menu">
+      <button class="tab-btn active" data-tab="HARIAN">Harian</button>
+      <button class="tab-btn" data-tab="MINGGUAN">Mingguan</button>
+      <button class="tab-btn" data-tab="BULANAN">Bulanan</button>
+    </div>
+
+    <div class="filters">
+      <label>Filter STO</label>
+      <select id="filterSTO">
+        <option value="">Semua STO</option>
+      </select>
+
+      <label>Filter Team</label>
+      <select id="filterTeam">
+        <option value="">Semua Team</option>
+      </select>
+
+      <label>Search</label>
+      <input id="searchBox" type="text" placeholder="Cari team...">
+    </div>
+
+    <div class="status">
+      <div id="lastUpdate">Last update: -</div>
+      <div id="totalRows">Total rows: -</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1 id="pageTitle">Performansi Team - Harian</h1>
+      <button id="btnRefresh">Refresh</button>
+    </header>
+
+    <section class="cards">
+      <div class="card">
+        <div class="card-title">Total Open</div>
+        <div class="card-value" id="cardOpen">0</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Total Close</div>
+        <div class="card-value" id="cardClose">0</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Close Rate</div>
+        <div class="card-value" id="cardRate">0%</div>
+      </div>
+    </section>
+
+    <section class="chartWrap">
+      <div class="panel">
+        <div class="panel-title">Grafik Open vs Close</div>
+        <canvas id="barChart"></canvas>
+      </div>
+    </section>
+
+    <section class="tableWrap">
+      <div class="panel">
+        <div class="panel-title">Tabel Performansi</div>
+        <div class="table-container">
+          <table id="dataTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
