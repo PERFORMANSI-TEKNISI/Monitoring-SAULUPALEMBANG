@@ -11,23 +11,34 @@ const SHEETS = {
 let activeMode = "harian";
 let rawData = [];
 
-async function fetchSheet(sheetName) {
-  const url = `${API_URL}?sheet=${encodeURIComponent(sheetName)}`;
-  const res = await fetch(url);
+function fetchJSONP(sheetName) {
+  return new Promise((resolve, reject) => {
+    const cbName = "cb_" + Date.now();
 
-  const text = await res.text();
-  console.log("RAW API:", text);
+    window[cbName] = function (data) {
+      resolve(data);
+      script.remove();
+      delete window[cbName];
+    };
 
-  let json;
-  try {
-    json = JSON.parse(text);
-  } catch (e) {
-    throw new Error("Response API bukan JSON. Cek Deploy / akses publik.");
-  }
+    const script = document.createElement("script");
+    script.src =
+      API_URL +
+      "?sheet=" +
+      encodeURIComponent(sheetName) +
+      "&callback=" +
+      cbName;
 
-  if (json.error) throw new Error(json.error);
-  return json;
+    script.onerror = () => {
+      reject(new Error("Gagal load JSONP dari API"));
+      script.remove();
+      delete window[cbName];
+    };
+
+    document.body.appendChild(script);
+  });
 }
+
 
 function setStats(data) {
   const totalOpen = data.reduce((sum, x) => sum + (Number(x["TOTAL OPEN"]) || 0), 0);
@@ -105,7 +116,7 @@ async function loadMode(mode) {
     document.getElementById("lastUpdate").innerText = "Loading...";
 
     const sheetName = SHEETS[mode];
-    const json = await fetchSheet(sheetName);
+    const json = await fetchJSONP(sheetName);
 
     rawData = json.data || [];
 
